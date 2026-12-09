@@ -12,6 +12,7 @@ privileged state (base linear velocity and base height).
 """
 
 import math
+from copy import deepcopy
 
 import isaaclab.envs.mdp as mdp
 import isaaclab.sim as sim_utils
@@ -285,3 +286,18 @@ class WheeledQuadrupedBalanceEnvCfg_PLAY(WheeledQuadrupedBalanceEnvCfg):
         self.observations.policy.enable_corruption = False
         # remove the interval push event
         self.events.push_robot = None
+
+
+@configclass
+class WheeledQuadrupedBalancePushEvalEnvCfg(WheeledQuadrupedBalanceEnvCfg_PLAY):
+    """Play/eval configuration: fewer envs, no observation noise, no pushes."""
+
+    def __post_init__(self) -> None:
+        # start from the parent configuration
+        super().__post_init__()
+
+        # Restore the training-time push event.
+        # Keep the Play environment's observation noise disabled.
+        self.events.push_robot = deepcopy(
+            WheeledQuadrupedBalanceEnvCfg().events.push_robot
+        )

@@ -44,8 +44,13 @@ class CommandsCfg:
         heading_command=False,
         debug_vis=True,
         # lin_vel_y is zero: driving on two rear wheels cannot translate laterally.
+        # ranges=mdp.UniformVelocityCommandCfg.Ranges(
+        #     lin_vel_x=(-1.0, 1.0),
+        #     lin_vel_y=(0.0, 0.0),
+        #     ang_vel_z=(-1.0, 1.0),
+        # ),
         ranges=mdp.UniformVelocityCommandCfg.Ranges(
-            lin_vel_x=(-1.0, 1.0),
+            lin_vel_x=(-1.5, 1.5),
             lin_vel_y=(0.0, 0.0),
             ang_vel_z=(-1.0, 1.0),
         ),
@@ -86,6 +91,7 @@ class VelocityRewardsCfg(RewardsCfg):
         params={
             "command_name": "base_velocity",
             "std": math.sqrt(0.25),
+            # "std": 1.5,
             "asset_cfg": SceneEntityCfg("robot"),
         },
     )
@@ -133,6 +139,7 @@ class WheeledQuadrupedVelocityEnvCfg(WheeledQuadrupedBalanceEnvCfg):
         # scale of 5.0 would push half the command range outside the unit-action
         # envelope.
         self.actions.wheel_vel.scale = 12.0
+        
 
 
 @configclass
@@ -149,7 +156,14 @@ class WheeledQuadrupedVelocityEnvCfg_PLAY(WheeledQuadrupedVelocityEnvCfg):
         # remove the interval push event
         self.events.push_robot = None
         # fixed forward command for a clean demo (every env drives forward)
+
+        # self.commands.base_velocity.rel_standing_envs = 0.0
+        # self.commands.base_velocity.ranges.lin_vel_x = (0.5, 0.5)
+        # self.commands.base_velocity.ranges.lin_vel_y = (0.0, 0.0)
+        # self.commands.base_velocity.ranges.ang_vel_z = (0.0, 0.0)
+
         self.commands.base_velocity.rel_standing_envs = 0.0
-        self.commands.base_velocity.ranges.lin_vel_x = (0.5, 0.5)
+
+        self.commands.base_velocity.ranges.lin_vel_x = (1,1)
         self.commands.base_velocity.ranges.lin_vel_y = (0.0, 0.0)
         self.commands.base_velocity.ranges.ang_vel_z = (0.0, 0.0)
